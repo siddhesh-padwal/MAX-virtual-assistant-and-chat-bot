@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Max AI Chat{% endblock %}
+{% block content %}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Max AI Chat</title>
+    <link rel="stylesheet" href="{% static 'home.css' %}">
+  </head>
+  <body>
+    <main class="chat-container">
+      <header class="chat-header">
+        <div class="header-content">
+          <div class="bot-avatar">🤖</div>
+          <div class="bot-info">
+            <h1 class="bot-name">Max</h1>
+            <div class="bot-status">
+              <div class="status-indicator"></div>
+              <span>Online • AI Assistant</span>
+            </div>
+          </div>
+          <div style="text-align: right">
+            <nav style="display: flex; gap: 16px; align-items: center">
+              <a
+                href="{% url 'about' %}"
+                style="
+                  color: #94a3b8;
+                  text-decoration: none;
+                  font-size: 14px;
+                  transition: color 0.3s;
+                "
+                >About</a
+              >
+              <p style="font-size: 14px; color: #94a3b8; margin: 0">
+                {% if user.is_authenticated %} Welcome,
+                <span style="color: #3b82f6; font-weight: 600"
+                  >{{ user.username }}</span
+                >
+                {% else %}
+                <span style="color: #3b82f6; font-weight: 600">Guest</span>
+                {% endif %}
+              </p>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <div class="chat-messages" id="chatBox">
+        <div class="welcome-message">
+          <h3>Welcome to Max AI</h3>
+          <p id="welcomeText">
+            Your intelligent assistant is ready to help. Try asking me anything
+            or use commands like "open youtube" or "play music".
+          </p>
+        </div>
+      </div>
+
+      <div class="chat-input-container">
+        <div class="input-wrapper">
+          <form class="chat-input-form" id="chatForm">
+            {% csrf_token %}
+            <input
+              class="chat-input"
+              id="userInput"
+              type="text"
+              placeholder="Type your message... (e.g., 'play despacito', 'open google', or ask anything)"
+              autocomplete="off"
+            />
+            <div class="input-actions">
+              <button type="submit" class="send-button" id="sendButton">
+                ➤
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      function getCookie(name) {
+        const match = document.cookie.match(
+          new RegExp("(^|;)\\s*" + name + "\\s*=\\s*([^;]+)")
+        );
+        return match ? match.pop() : "";
+      }
+
+      const chatBox = document.getElementById("chatBox");
+      const chatForm = document.getElementById("chatForm");
+      const userInput = document.getElementById("userInput");
+      const sendButton = document.getElementById("sendButton");
+      const csrftoken = getCookie("csrftoken");
+
+      let isFirstMessage = true;
+
+      function appendMessage(who, text) {
+        if (isFirstMessage) {
+          chatBox.innerHTML =
+            '<div class="messages-wrapper" id="messagesWrapper"></div>';
+          isFirstMessage = false;
+        }
+
+        const wrapper =
+          document.getElementById("messagesWrapper") ||
+          chatBox.querySelector(".messages-wrapper");
+        const el = document.createElement("div");
+        el.className = who === "user" ? "message user" : "message bot";
+
+        const bubble = document.createElement("div");
+        bubble.className = "message-bubble";
+        bubble.innerHTML = `<p>${text}</p>`;
+
+        el.appendChild(bubble);
+        wrapper.appendChild(el);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+
+      async function sendMessageToBackend(message) {
+        try {
+          sendButton.disabled = true;
+          const res = await fetch("{% url 'chat_api' %}", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-CSRFToken": csrftoken,
+            },
+            body: JSON.stringify({ message }),
+          });
+
+          if (!res.ok) {
+            appendMessage("bot", "❌ Server error: " + res.status);
+            sendButton.disabled = false;
+            return;
+          }
+
+          const data = await res.json();
+
+          if (data.response) {
+            appendMessage("bot", data.response);
+          } else {
+            appendMessage("bot", "No response received.");
+          }
+
+          if (
+            data.action &&
+            data.action.type === "open_url" &&
+            data.action.value
+          ) {
+            const url = data.action.value;
+            if (/^https?:\/\//i.test(url)) {
+              window.open(url, "_blank", "noopener,noreferrer");
+            }
+          }
+
+          sendButton.disabled = false;
+        } catch (err) {
+          console.error("Fetch error:", err);
+          appendMessage("bot", "❌ Network error. Please try again.");
+          sendButton.disabled = false;
+        }
+      }
+
+      chatForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const text = userInput.value.trim();
+        if (!text) return;
+
+        appendMessage("user", text);
+        userInput.value = "";
+        userInput.focus();
+        sendMessageToBackend(text);
+      });
+
+      userInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          chatForm.requestSubmit();
+        }
+      });
+
+      window.addEventListener("load", function () {
+        userInput.focus();
+      });
+    </script>
+  </body>
+</html>
+{% endblock %}

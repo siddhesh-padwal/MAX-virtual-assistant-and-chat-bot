@@ -1,0 +1,642 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Max AI - The Story Behind Your AI Assistant</title>
+    <script src="/_sdk/element_sdk.js"></script>
+    <link rel="stylesheet" href="{% static 'about.css' %}" />
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+    <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+  </head>
+  <body>
+    <!-- Animated Background -->
+    <div class="background-animation" id="backgroundAnimation"></div>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="#" class="logo">
+          <div class="logo-icon">M</div>
+          <span id="companyName">Max AI</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#story">My Story</a></li>
+          <li><a href="#timeline">Journey</a></li>
+          <li><a href="#tech">Tech Stack</a></li>
+          <li><a href="#team">About Me</a></li>
+          <li><a href="#values">Goals</a></li>
+        </ul>
+        <a href="{% url 'signup' %}" class="nav-cta">Try Max</a>
+      </div>
+    </nav>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">🎓 Student AI Project</div>
+        <h1 class="hero-title" id="pageTitle">About Max AI</h1>
+        <p class="hero-subtitle" id="heroSubtitle">
+          My Personal AI Assistant Project
+        </p>
+        <p class="hero-description" id="missionStatement">
+          A web-based AI assistant powered by Google’s Generative AI models. Max
+          learns from user interactions, understands context, adapts to
+          preferences, and delivers intelligent, personalized responses directly
+          through the web. Built to grow smarter with time, Max serves as your
+          evolving digital companion and productivity tool.
+        </p>
+      </div>
+    </section>
+    <!-- Story Section -->
+    <section class="story-section" id="story">
+      <div class="story-container">
+        <div class="story-content">
+          <h2>What Max Can Do</h2>
+          <p>
+            <strong>Core Abilities:</strong> Max understands your mood, language
+            preference, and the context of the current conversation. He
+            generates smart replies, summaries, and helpful responses in real
+            time. Max works through both voice and text on the web, and can also
+            play songs, open desktop apps, and launch websites on command. He
+            provides adaptive assistance without storing or remembering past
+            conversations.
+          </p>
+          <p>
+            <strong>Advanced AI Features:</strong> Powered by Google’s
+            Generative AI models, Max delivers fast, context-aware responses
+            with strong reasoning abilities. He supports multilingual
+            interaction (English + Hindi) and is tuned to recognize tone and
+            mood for more natural conversations. Max operates entirely through
+            real-time AI processing, ensuring every reply is fresh, adaptive,
+            and based on the latest context you provide.
+          </p>
+          <p>
+            <strong>Future Vision:</strong> Max will continue to improve with
+            new features focused on better accuracy, smoother conversations, and
+            deeper web-based interactions. The goal is to make Max more helpful,
+            more responsive, and more capable within the browser—without
+            unnecessary complexity or unrealistic features.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section class="tech-section" id="tech">
+      <div class="tech-container">
+        <div class="section-header">
+          <h2 class="section-title">Technology Stack</h2>
+          <p class="section-subtitle">
+            The powerful technologies behind Max AI
+          </p>
+        </div>
+        <div class="tech-grid">
+          <div class="tech-category">
+            <div class="tech-category-header">
+              <div class="tech-category-icon">🖥️</div>
+              <h3 class="tech-category-title">Backend</h3>
+            </div>
+            <div class="tech-items">
+              <div class="tech-item">
+                <span class="tech-name">Django</span>
+                <span class="tech-desc">Main backend framework</span>
+              </div>
+
+              <div class="tech-item">
+                <span class="tech-name">Python</span>
+                <span class="tech-desc">Core logic &amp; AI integration</span>
+              </div>
+            </div>
+          </div>
+          <div class="tech-category">
+            <div class="tech-category-header">
+              <div class="tech-category-icon">🤖</div>
+              <h3 class="tech-category-title">AI &amp ML;</h3>
+            </div>
+            <div class="tech-items">
+              <div class="tech-item">
+                <span class="tech-name">LLMs</span>
+                <span class="tech-desc">Google’s Generative AI Model</span>
+              </div>
+            </div>
+          </div>
+          <div class="tech-category">
+            <div class="tech-category-header">
+              <div class="tech-category-icon">📱</div>
+              <h3 class="tech-category-title">Frontend</h3>
+            </div>
+            <div class="tech-items">
+              <div class="tech-item">
+                <span class="tech-name">HtmlS</span>
+              </div>
+              <div class="tech-item">
+                <span class="tech-name">Tailwind css</span>
+              </div>
+            </div>
+          </div>
+          <div class="tech-category">
+            <div class="tech-category-header">
+              <div class="tech-category-icon">🗄️</div>
+              <h3 class="tech-category-title">Database</h3>
+            </div>
+            <div class="tech-items">
+              <div class="tech-item">
+                <span class="tech-name">SQLlite3</span>
+                <span class="tech-desc">Primary database</span>
+              </div>
+              <div class="tech-item">
+                <span class="tech-name">MySQL</span>
+                <span class="tech-desc">Alternative option</span>
+              </div>
+            </div>
+          </div>
+          <div class="tech-category">
+            <div class="tech-category-header">
+              <div class="tech-category-icon">🔐</div>
+              <h3 class="tech-category-title">Authentication</h3>
+            </div>
+            <div class="tech-items">
+              <div class="tech-item">
+                <span class="tech-name">Email Auth</span>
+                <span class="tech-desc">Email-based login</span>
+              </div>
+              <div class="tech-item">
+                <span class="tech-name">Google OAuth</span>
+                <span class="tech-desc">Social login</span>
+              </div>
+            </div>
+          </div>
+          <div class="tech-category">
+            <div class="tech-category-header">
+              <div class="tech-category-icon">☁️</div>
+              <h3 class="tech-category-title">Hosting</h3>
+            </div>
+            <div class="tech-items">
+              <div class="tech-item">
+                <span class="tech-name">Render/Railway</span>
+                <span class="tech-desc">Backend hosting</span>
+              </div>
+              <div class="tech-item">
+                <span class="tech-name">Vercel</span>
+                <span class="tech-desc">Frontend deployment</span>
+              </div>
+              <div class="tech-item">
+                <span class="tech-name">CDN</span>
+                <span class="tech-desc">Static file delivery</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- About Me Section -->
+    <section class="team-section" id="team">
+      <div class="team-container">
+        <div class="section-header">
+          <h2 class="section-title">About the Creator</h2>
+          <p class="section-subtitle">
+            Meet Siddhesh - the developer behind Max AI
+          </p>
+        </div>
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="team-avatar">S</div>
+            <h3 class="team-name">Siddhesh Padwal</h3>
+            <p class="team-role">Student &amp; AI Developer</p>
+            <p class="team-bio">
+              Computer Science student passionate about AI engineering. Learning
+              Python, Django, React,LLMs,Genrative AI,Prompt Engeneering,Machine
+              Learning, and AI systems to build Max as my signature long-term
+              project.
+            </p>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar">🎯</div>
+            <h3 class="team-name">Vision</h3>
+            <p class="team-role">AI Product Engineer</p>
+            <p class="team-bio">
+              Working toward becoming an AI product engineer who builds
+              powerful, real-world systems. Max represents my vision, growth,
+              and technical ambitions.
+            </p>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar">🔗</div>
+            <h3 class="team-name">Connect</h3>
+            <p class="team-role">Links &amp; Portfolio</p>
+            <p class="team-bio">
+              <a
+                href="https://github.com/siddhesh-padwal"
+                target="_blank"
+                style="color: #3b82f6"
+                >GitHub</a
+              >
+              •
+              <a
+                href="https://www.linkedin.com/in/siddhesh-padwal-768b20373?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+                target="_blank"
+                style="color: #3b82f6"
+                >LinkedIn</a
+              >
+              •
+              <a
+                href="https://protfolio-psi-azure.vercel.app"
+                target="_blank"
+                style="color: #3b82f6"
+                >Portfolio</a
+              >
+              •
+              <span style="color: #94a3b8"
+                >Email: siddheshpadwal016@gmail.com</span
+              >
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Values Section -->
+    <section class="values-section" id="values">
+      <div class="values-container">
+        <div class="section-header">
+          <h2 class="section-title">Project Goals</h2>
+          <p class="section-subtitle">What drives this AI learning project</p>
+        </div>
+        <div class="values-grid">
+          <div class="value-card">
+            <div class="value-icon">🌐</div>
+            <h3 class="value-title">Web Integration</h3>
+            <p class="value-description">
+              Seamlessly open websites and navigate the web on command, making
+              Max your gateway to online resources and information.
+            </p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">🎵</div>
+            <h3 class="value-title">Entertainment</h3>
+            <p class="value-description">
+              Play your favorite songs and discover new music through integrated
+              YouTube search and playback functionality.
+            </p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">🛠️</div>
+            <h3 class="value-title">Utility Functions</h3>
+            <p class="value-description">
+              Perform quick searches, check the current time, and launch desktop
+              applications like calculator and notepad directly from
+              conversations.
+            </p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">🤖</div>
+            <h3 class="value-title">AI Conversations</h3>
+            <p class="value-description">
+              Engage in intelligent, context-aware conversations powered by
+              Google's Generative AI models for natural and helpful
+              interactions.
+            </p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">⚡</div>
+            <h3 class="value-title">Real-Time Processing</h3>
+            <p class="value-description">
+              Experience instant responses and real-time AI processing that
+              adapts to your mood, language, and conversation context.
+            </p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">📱</div>
+            <h3 class="value-title">Multi-Device Support</h3>
+            <p class="value-description">
+              Access Max across multiple platforms including web, mobile,
+              desktop, smartwatches, and more for consistent AI assistance
+              anywhere.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="cta-container">
+        <h2 class="cta-title">Interested in Max's Development?</h2>
+        <p class="cta-description">
+          Max is an ambitious long-term project representing the future of
+          multi-platform AI assistance. Follow along as I continue building and
+          expanding Max's capabilities.
+        </p>
+        <button class="btn-primary" onclick="tryMax()">
+          View Project Demo
+        </button>
+      </div>
+    </section>
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-logo">
+          <div class="logo-icon">M</div>
+          <span>Max AI</span>
+        </div>
+        <p class="footer-text">
+          A student's ambitious journey into multi-platform AI development
+        </p>
+        <div class="footer-bottom">
+          <p>
+            © 2024 Max AI Project by Siddhesh. Built with passion and lots of
+            learning.
+          </p>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const defaultConfig = {
+        page_title: "About Max AI",
+        hero_subtitle: "My Personal AI Assistant Project",
+        mission_statement:
+          "A multi-platform AI assistant designed to work seamlessly across mobile, desktop, smartwatch, earphones, smart rings, and smart glasses. Max learns from interactions, understands context, and adapts to provide intelligent assistance anywhere, anytime.",
+        company_name: "Max AI",
+        founded_year: "2023",
+        background_color: "#0f0f23",
+        surface_color: "#1e293b",
+        text_color: "#e2e8f0",
+        primary_action_color: "#3b82f6",
+        secondary_action_color: "#8b5cf6",
+      };
+
+      // Initialize Element SDK
+      async function initializeApp() {
+        if (window.elementSdk) {
+          await window.elementSdk.init({
+            defaultConfig,
+            onConfigChange: async (config) => {
+              const pageTitle = config.page_title || defaultConfig.page_title;
+              const heroSubtitle =
+                config.hero_subtitle || defaultConfig.hero_subtitle;
+              const missionStatement =
+                config.mission_statement || defaultConfig.mission_statement;
+              const companyName =
+                config.company_name || defaultConfig.company_name;
+              const foundedYear =
+                config.founded_year || defaultConfig.founded_year;
+              const backgroundColor =
+                config.background_color || defaultConfig.background_color;
+              const surfaceColor =
+                config.surface_color || defaultConfig.surface_color;
+              const textColor = config.text_color || defaultConfig.text_color;
+              const primaryColor =
+                config.primary_action_color ||
+                defaultConfig.primary_action_color;
+              const secondaryColor =
+                config.secondary_action_color ||
+                defaultConfig.secondary_action_color;
+
+              document.getElementById("pageTitle").textContent = pageTitle;
+              document.getElementById("heroSubtitle").textContent =
+                heroSubtitle;
+              document.getElementById("missionStatement").textContent =
+                missionStatement;
+              document.getElementById("companyName").textContent = companyName;
+              document.getElementById("foundedYear").textContent = foundedYear;
+
+              document.body.style.background = `linear-gradient(135deg, ${backgroundColor} 0%, ${surfaceColor} 50%, ${primaryColor} 100%)`;
+              document.body.style.color = textColor;
+
+              const primaryButtons = document.querySelectorAll(
+                ".btn-primary, .nav-cta"
+              );
+              primaryButtons.forEach((btn) => {
+                btn.style.background = `linear-gradient(135deg, ${primaryColor}, ${secondaryColor})`;
+              });
+            },
+            mapToCapabilities: (config) => ({
+              recolorables: [
+                {
+                  get: () =>
+                    config.background_color || defaultConfig.background_color,
+                  set: (value) => {
+                    config.background_color = value;
+                    window.elementSdk.setConfig({ background_color: value });
+                  },
+                },
+                {
+                  get: () =>
+                    config.surface_color || defaultConfig.surface_color,
+                  set: (value) => {
+                    config.surface_color = value;
+                    window.elementSdk.setConfig({ surface_color: value });
+                  },
+                },
+                {
+                  get: () => config.text_color || defaultConfig.text_color,
+                  set: (value) => {
+                    config.text_color = value;
+                    window.elementSdk.setConfig({ text_color: value });
+                  },
+                },
+                {
+                  get: () =>
+                    config.primary_action_color ||
+                    defaultConfig.primary_action_color,
+                  set: (value) => {
+                    config.primary_action_color = value;
+                    window.elementSdk.setConfig({
+                      primary_action_color: value,
+                    });
+                  },
+                },
+                {
+                  get: () =>
+                    config.secondary_action_color ||
+                    defaultConfig.secondary_action_color,
+                  set: (value) => {
+                    config.secondary_action_color = value;
+                    window.elementSdk.setConfig({
+                      secondary_action_color: value,
+                    });
+                  },
+                },
+              ],
+              borderables: [],
+              fontEditable: {
+                get: () => config.font_family || "SF Pro Display",
+                set: (value) => {
+                  config.font_family = value;
+                  window.elementSdk.setConfig({ font_family: value });
+                },
+              },
+              fontSizeable: {
+                get: () => config.font_size || 16,
+                set: (value) => {
+                  config.font_size = value;
+                  window.elementSdk.setConfig({ font_size: value });
+                },
+              },
+            }),
+            mapToEditPanelValues: (config) =>
+              new Map([
+                ["page_title", config.page_title || defaultConfig.page_title],
+                [
+                  "hero_subtitle",
+                  config.hero_subtitle || defaultConfig.hero_subtitle,
+                ],
+                [
+                  "mission_statement",
+                  config.mission_statement || defaultConfig.mission_statement,
+                ],
+                [
+                  "company_name",
+                  config.company_name || defaultConfig.company_name,
+                ],
+                [
+                  "founded_year",
+                  config.founded_year || defaultConfig.founded_year,
+                ],
+              ]),
+          });
+        }
+
+        initializeAnimations();
+      }
+
+      // Create floating background elements
+      function createFloatingElements() {
+        const container = document.getElementById("backgroundAnimation");
+        const elementCount = 30;
+
+        for (let i = 0; i < elementCount; i++) {
+          const element = document.createElement("div");
+          element.className = "floating-element";
+          element.style.left = Math.random() * 100 + "%";
+          element.style.animationDelay = Math.random() * 25 + "s";
+          element.style.animationDuration = 20 + Math.random() * 15 + "s";
+          container.appendChild(element);
+        }
+      }
+
+      // Counter animation
+      function animateCounters() {
+        const counters = document.querySelectorAll(".stat-number");
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const counter = entry.target;
+              const target = parseInt(counter.getAttribute("data-target"));
+              const increment = target / 100;
+              let current = 0;
+
+              const updateCounter = () => {
+                if (current < target) {
+                  current += increment;
+                  counter.textContent = Math.floor(current).toLocaleString();
+                  requestAnimationFrame(updateCounter);
+                } else {
+                  counter.textContent = target.toLocaleString();
+                }
+              };
+
+              updateCounter();
+              observer.unobserve(counter);
+            }
+          });
+        });
+
+        counters.forEach((counter) => observer.observe(counter));
+      }
+
+      // Interactive functions
+      function tryMax() {
+        showToast("🤖 Max is still in development - stay tuned for the demo!");
+        // In a real app, this would navigate to the chat interface
+      }
+
+      function showToast(message) {
+        const toast = document.createElement("div");
+        toast.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+                color: white;
+                padding: 16px 24px;
+                border-radius: 12px;
+                font-size: 14px;
+                font-weight: 500;
+                z-index: 10000;
+                animation: slideIn 0.3s ease-out;
+                box-shadow: 0 8px 32px rgba(59, 130, 246, 0.3);
+            `;
+        toast.textContent = message;
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.animation = "slideOut 0.3s ease-out forwards";
+          setTimeout(() => toast.remove(), 300);
+        }, 3000);
+      }
+
+      // Initialize all animations
+      function initializeAnimations() {
+        createFloatingElements();
+        animateCounters();
+      }
+
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      // Initialize the app
+      initializeApp();
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'99e4192a577f85de',t:'MTc2MzA5ODAzMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
