@@ -200,7 +200,12 @@ def chat_api(request):
                 reply_text = bot_reply
                 action = {"type": "none", "value": None}
             except Exception as e:
-                reply_text = f"Sorry, Gemini request failed: {str(e)}"
+                error_str = str(e)
+                # Check for API quota/rate limit errors
+                if any(keyword in error_str for keyword in ["quota", "rate limit", "429", "resource exhausted", "RESOURCE_EXHAUSTED"]):
+                    reply_text = "Sorry, try other function this is not available currently."
+                else:
+                    reply_text = f"Sorry, Gemini request failed: {error_str}"
                 action = {"type": "none", "value": None}
         else:
             # fallback simple reply
